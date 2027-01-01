@@ -3,10 +3,10 @@
 ## What still runs in claude.ai (not here)
 | Task | When (Melbourne) | What it does |
 |---|---|---|
-| Daily story (fast style) | 04:17 every day | Writes, voices, draws and posts one film on YouTube and Instagram |
+| Daily story (fast style) | **OFF since 2 Jan 2027** (was 04:17) | Wrote, voiced, drew and posted one film on YouTube and Instagram |
 | Evening review | 19:37 every day | Reads the numbers, updates its own lessons, sends one line |
 
-Both keep their notes in claude.ai, so `docs/` here is the state of 2 Jan 2027. If the daily moves to Claude Code, switch the claude.ai one off first, or two films go up on one day.
+The review keeps its notes in claude.ai, so `docs/` here is the state of 2 Jan 2027.
 
 ## One film
 1. **Story.** An open wish of the owner comes first. Otherwise write five different rules, drop every one that reminds you of something that exists, take the one with the strongest first picture and the clearest last line. One rule everybody carries where you can SEE it, Jake has the worst one, everyone laughs, only we know the secret, tries that get bigger and funnier, a real danger, a payoff far bigger than expected, a last joke or cold twist. 270 to 330 words, first person, words a 10 year old knows, one joke every 8 to 10 s, at most two other voices.

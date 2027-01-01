@@ -9,5 +9,5 @@ git clone -b blockville https://github.com/yonkhon/bvt-drop blockville
 Open the folder in Claude Code. It reads `CLAUDE.md` by itself and knows where things stand.
 
 - Newest wish: low-poly look, really good animation, one whole town, a camera that glides.
-- Snapshot of 2 January 2027. The daily film and the evening review still run in claude.ai and do not update this repo.
+- Snapshot of 2 January 2027. The daily film in claude.ai is switched off since that day. The evening review still runs there and does not update this repo.
 - Font: Inter Display, open licence in `licenses/`.

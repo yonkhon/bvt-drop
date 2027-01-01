@@ -22,7 +22,9 @@ Put together: **real 3D objects with simple low-poly shapes and clean flat colou
 - `film.py` + `fk/moves.py`: better acting. Anticipation, overshoot, settle, weight on the feet, hands that really touch things, faces that change, people in the back who do something
 Show him two or three stills and one short moving clip first. Simple materials also draw much faster.
 
-Other open points, only if he brings them up: pause the claude.ai daily or not; his Roblox game gets its own YouTube, TikTok and Instagram accounts later (never post Blockville films there).
+**The claude.ai daily is switched off since 2 Jan 2027, 03:14** (he asked for it). Nothing is made or posted by itself any more; new films are made here when he asks.
+
+Other open points, only if he brings them up: his Roblox game gets its own YouTube, TikTok and Instagram accounts later (never post Blockville films there).
 
 ## Map
 | Folder | What it is |
