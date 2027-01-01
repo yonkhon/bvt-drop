@@ -1,0 +1,14 @@
+@echo off
+rem Double-click me: draws the whole Short on the graphics card. Safe to close and start again, it carries on where it stopped.
+cd /d "%~dp0"
+set "BL=C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+set "PY=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+if not exist "%BL%" echo Blender 5.3 not found > status.txt & exit /b 1
+for /r "F:\blockville" %%f in (ffmpeg*.exe) do set "FFMPEG=%%f"
+if not defined FFMPEG for /f "delims=" %%f in ('""%PY%" -c "import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())""') do set "FFMPEG=%%f"
+echo rendering > status.txt
+"%BL%" -b --factory-startup -P "%~dp0film.py" -- auto 5 > render_log.txt 2>&1
+if errorlevel 1 echo render stopped, see render_log.txt > status.txt & exit /b 1
+echo finishing > status.txt
+"%PY%" post.py > post_log.txt 2>&1 && "%PY%" finish.py >> post_log.txt 2>&1
+if errorlevel 1 (echo finishing stopped, see post_log.txt > status.txt) else (echo done > status.txt)

@@ -1,0 +1,83 @@
+def ringfx(t, g=.2):
+    """a hammer slam: thud + metallic ring"""
+    place(sfx, impact(.7, 140, 50), t, g); place(sfx, bell(m2f(79), .6) * .6, t + .01, g * .5, R.uniform(-.4, .4))
+def floof(t, g=.3): place(sfx, bf(noise(.5), 'band', [600, 4000]) * np.exp(-tt(.5) * 7) * .7, t, g); place(sfx, slide(.6, 900, 1500), t + .05, g * .25)
+def windup(t, d=1.2, g=.3): place(sfx, sweep(d, 200, 2400, lambda u: np.sin(np.pi * u) ** 1.2) * .8, t, g)
+OP = A('below our'); SD = A('on my sky day'); KA = A('dax thorne'); GA = A('the gate slammed'); NI = A('that night'); MS = A('my sister emma'); PR_ = A('so i trained')
+HU = A('then the cloud titan climbed'); EV = A('everyone ran'); FI = A('and out of my hand'); MX = A('my grav sign'); TW = A('tobin was right')
+# 0. frame 0: hammers everywhere, cheering; Jake's feather: floof
+place(sfx, impact(.9, 160, 60), 0., .32)
+for k in range(9): ringfx(.0 + k * .19, .14)
+place(sfx, cheer(1.6), .03, .13); floof(.2, .4); place(sfx, boing(.5), A('a feather') + .3, .13)
+song(MAIN, CH, .05, OP - .05, .2, gn=.1)
+# 1. stakes
+place(mus, pad([m2f(33), m2f(40), m2f(45)], SD - OP + .2, 700, .2, .3), OP, .17); place(amb, wind(SD - OP), OP, .35)
+stepbig(OP + .3); stepbig(OP + 1.15); place(sfx, roar(1.5, 55, .8), A('the cloud titan') - .1, .5); place(sfx, impact(1.2, 80, 30), A('the cloud titan'), .4); place(sfx, rumble(1.5), A('the cloud titan'), .3)
+heart_ = heartbeat(); place(sfx, whoosh(.35), A('gets the edge') - .15, .3); place(sfx, roar(1.2, 42, .4), A('where it climbs'), .35)
+for k in range(3): place(sfx, heart_, A('gets the edge') + k * .5, .2)
+# 2. sky day
+place(sfx, step(.12, .8), SD + .1, .15); place(sfx, step(.12, .8), SD + .45, .15)
+place(sfx, hum(3.2, 90), A('i touched'), .1); place(sfx, riser(A('and floof') - A('i touched')), A('i touched'), .22); drums(A('everyone waited'), A('and floof') + .1, .26, .13)
+for k in range(5): ringfx(A('i touched') + .3 + k * .55, .07)
+floof(RR('floof'), .55); place(sfx, gasp(.5), RR('floof') + .35, .16); place(sfx, pop(1500), A('one little feather'), .25); place(sfx, bell(m2f(91), .5), A('one little feather') + .3, .06)
+place(sfx, impact(.8, 90, 40), RR('zero') - .02, .35); sad_tromb(RR('zero') + .15, .15); place(sfx, laugh(1.4, 6), RR('zero') + .35, .1)
+# 3. the rival, the price
+place(mus, pad([m2f(38), m2f(45), m2f(50)], GA - KA, 1100, .1, .3), KA, .12); drums(KA, A('and threw me'), .3, .2)
+tn = RR('ninety-nine')
+for k, m in enumerate((62, 65, 69, 74)): place(mus, brass(m2f(m), .3 if k < 3 else .8), tn + k * .1, .12)
+tb = RR('smashed'); ringfx(tb, .6); place(sfx, impact(1.4, 120, 30), tb, .6); place(sfx, servo(.5, 200, 700), tb + .1, .25); place(sfx, gasp(.4), tb + .3, .12)
+ts = RR('threw'); place(sfx, whoosh(.45), ts - .05, .5); place(sfx, impact(.7, 160, 60), ts + .05, .4); place(sfx, knock(.16), ts + .55, .4); place(sfx, boing(.4), ts + .55, .08)
+place(sfx, laugh(2.0, 9), SIDE_T['dax'] + .2, .1); place(sfx, laugh(1.6, 8), SIDE_T['dax'] + SL['dax'] - .4, .2)
+tg = RR('slammed'); place(sfx, impact(1.8, 90, 24), tg, .8); clank(tg, .4); clank(tg + .07, .25); place(sfx, rumble(1.0), tg, .3)
+place(sfx, laugh(2.2, 10), A('the whole city laughed') + .3, .2)
+SAD = [(69, 1), (67, .5), (64, 1.5), (62, 1), (64, .5), (60, 2)]
+place(mus, pad([m2f(45), m2f(52), m2f(57)], NI - GA, 900, .5, .6), GA + .3, .1); melody(SAD, GA + .5, NI - .2, .5, .07, inst=lambda f, d: bell(f, 1.1))
+# 4. the night: the hidden sign
+place(amb, wind(MS - NI), NI, .4); place(mus, pad([m2f(45), m2f(52), m2f(59)], MS - NI, 800, .5, .4), NI, .12)
+tf_ = RR("didn't"); place(sfx, shimmer(1.4), tf_, .25); place(sfx, slide(.8, 500, 1200), tf_ + .1, .08); place(sfx, hum(1.5, 220), tf_ + .2, .06)
+tp = RR('every pebble')
+for k in range(10): place(sfx, pop(700 + 90 * k), tp + .1 + k * .12, .1, R.uniform(-.5, .5))
+place(sfx, shimmer(1.6), tp + .2, .2); place(sfx, gasp(.4), tp + .5, .1)
+# 5. Emma, Tobin
+MB = [(76, .5), (79, .5), (81, 1), (79, .5), (76, .5), (74, 1), (72, .5), (74, .5), (76, 2)]
+place(mus, pad([m2f(48), m2f(55), m2f(60)], PR_ - MS, 1000, .4, .6), MS, .08); melody(MB, MS + .1, PR_ - .2, .42, .06, inst=lambda f, d: bell(f, .9))
+# 6. the spark
+place(mus, pad([m2f(50), m2f(57), m2f(62)], A('night one hundred') - PR_, 800, .3, .4), PR_, .08); place(amb, wind(HU - PR_), PR_, .15)
+SNEAK = [(64, .5), (0, .5), (67, .5), (0, .5), (66, .25), (65, .25), (64, .5), (0, .5), (60, .5), (0, .5), (62, .5), (64, .5)]
+melody(SNEAK, A('night ten'), A('night one hundred'), .28, .07, inst=lambda f, d: pluck(f, .25)); drums(A('night ten'), A('night one hundred'), .32, .14, half=True)
+t1 = RR('grew'); windup(t1 - .2, 1.0, .35); place(sfx, powerup(.7), t1 - .1, .2); place(sfx, impact(1.0, 100, 35), t1 + .05, .35)
+t2 = A('the cloud titan reached'); place(sfx, roar(.9, 60, .7), t2 + .2, .3); windup(A('and bounced') - .6, 1.2, .4); place(sfx, impact(.9, 150, 60), A('and bounced'), .5); place(sfx, boing(.5), A('and bounced') + .05, .14)
+song(HERO, CH, A('night one hundred'), HU - .15, .25, gn=.08, inst=marimba); t3 = RR('every rock'); place(sfx, whoosh(.7), t3 - .4, .35)
+for k in range(6): place(sfx, servo(.35, 300, 800), t3 + k * .24, .12); place(sfx, bell(m2f(76 + (0, 3, 5, 7, 10, 12)[k]), .8), t3 + k * .24, .1)
+put_choir(EPIC, t3, HU - .1, .06)
+# 7. the crisis
+place(sfx, roar(2.0, 45, .7), HU + .3, .65); place(sfx, impact(2.0, 60, 18), HU, .6); place(sfx, rumble(2.4), HU, .45); chords(TENSE, HU, EV - .05, .4, .1, 900); drums(A('it stepped'), A('then it raised'), .34, .22)
+tw = RR('wall like'); stepbig(tw, .8); place(sfx, rumble(2.), tw, .4); place(sfx, scream(1.6, 8), tw + .1, .2)
+for k in range(3): stepbig(A('like it was') + .3 + k * .6, .45)
+place(sfx, whoosh(.5), A('dax swung') + .2, .35); tsh = RR('shattered'); shatter(tsh, .55); place(sfx, impact(1.4, 140, 40), tsh, .55); place(sfx, gasp(.5), tsh + .3, .15)
+for k in range(6): shatter(A('every hammer in') + .3 + k * .32, .22)
+place(sfx, powerdown(.8), A('every hammer broke'), .2)
+tl = A('then it raised'); place(sfx, rumble(2.6), tl, .4); place(sfx, roar(1.8, 38, .5), tl + .4, .45); place(sfx, gasp(.5), RR('right over emma') + .1, .22)
+for k in range(12): place(sfx, step(.08, .9), EV + k * .1, .12, R.uniform(-.5, .5))
+place(sfx, scream(1.2, 7), EV + .05, .2)
+# 8. HERO
+for k in range(5): place(sfx, step(.12, 1.1), A('i ran at') + .05 + k * .26, .22)
+for k in range(7): place(sfx, heart_, A('i ran at') + .1 + k * .8, .26)
+place(mus, pad([m2f(38), m2f(45)], FI - A('i ran at'), 500, .5, .1), A('i ran at'), .12)
+th = A('and held up'); place(sfx, shimmer(1.4), th + .3, .3); place(sfx, riser(FI - th), th, .3)
+for k in range(3): place(sfx, impact(1.4 + .4 * k, 110 - 20 * k, 28), FI + .3 + k * .5, .6); place(sfx, taiko(), FI + .3 + k * .5, .5)
+place(sfx, powerup(1.6), FI, .3); place(sfx, wind(MX - FI), FI, .5); put_choir(EPIC, FI, MX + 1.0, .11); melody(HERO, FI + .3, MX + .8, .3, .09); drums(FI, MX - .2, .32, .3)
+tsw = RR('sweep'); place(sfx, whoosh(.8), tsw - .4, .8); place(sfx, impact(2.2, 100, 20), tsw + .2, .9)
+tz = RR('blew'); place(sfx, impact(2.8, 90, 16), tz, 1.); place(sfx, wind(2.0), tz, .6); place(sfx, shimmer(1.8), tz + .3, .35)
+for k in range(9): place(sfx, bell(m2f(72 + (0, 4, 7, 12, 16, 19, 24, 19, 24)[k]), .9), tz + .4 + k * .18, .1, R.uniform(-.5, .5))
+# 9. max + one reaction
+place(sfx, crackfx(), RR('cracked'), .3); place(sfx, knock(.16), RR('shook'), .2)
+tmx = RR('max'); place(sfx, riser(.9), tmx - .9, .24); place(sfx, crackfx(), tmx, .4); place(sfx, impact(1.8, 130, 30), tmx, .75); place(sfx, bell(m2f(91), .8), tmx + .02, .12)
+place(sfx, cheer(3.4), tmx + .2, .5); place(sfx, taiko(), tmx, .5)
+for k in range(14): place(sfx, clap(), tmx + .3 + k * .11, .12, R.uniform(-.6, .6))
+song(MAIN, CH, tmx, CUT - .05, .2, gn=.08)
+tst = RR('stared'); place(sfx, slide(.5, 500, 180), tst + .1, .16); place(sfx, knock(.12), tst + .5, .25)
+# 10. the loop ending (frame 0 again, glowing)
+for k in range(int((CUT - TW) / .19)): ringfx(TW + k * .19, .08)
+place(sfx, shimmer(1.6), A("and that's") - .1, .2); place(sfx, cheer(2.), TW, .12)
+place(sfx, impact(1.2, 160, 60), CUT, .35)

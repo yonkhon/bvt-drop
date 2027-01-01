@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+node_modules/
+# things the kits draw or make again
+*.wav
+fr/
+frames/
+kits/fast/hair_*.npz
+kits/blender-sad/hair_*.npz
+kits/town/part*.mp4
+.env
+kits/fast/f_*.png
+kits/blender-sad/f_*.png
